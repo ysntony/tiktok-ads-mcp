@@ -26,6 +26,10 @@ from .tools import (
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
+# Keep third-party HTTP logs quiet: TikTok oauth endpoints include app secrets in
+# query strings, and httpx INFO logging would otherwise print full URLs to stderr.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 # Global client instance (will be initialized on first use)
